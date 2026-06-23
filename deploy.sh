@@ -1,21 +1,16 @@
 #!/usr/bin/env bash
-
 # shellcheck disable=SC1091
-source ./env.sh
-
+# source ./env.sh
+echo "make sure to run env.sh first to set the environment variables"
+echo "Current directory: $(pwd)"
+LAMBDA_BUCKET=$(cat ./LAMBDA_BUCKET_NAME.txt)
+STACK_NAME=$(cat ./STACK_NAME.txt)
+DATA_BUCKET=$(cat ./DATA_BUCKET_NAME.txt)
 echo "Using LAMBDA_BUCKET: ${LAMBDA_BUCKET}"
 echo "Using STACK_NAME: ${STACK_NAME}"
 echo "Using DATA_BUCKET: ${DATA_BUCKET}"
 
-# aws s3api head-bucket --bucket "${DATA_BUCKET}" 2>/dev/null
-# if [ $? -ne 0 ]; then
-#     echo "Creating S3 bucket ${DATA_BUCKET}..."
-#     aws s3 mb "s3://${DATA_BUCKET}" --region us-west-1 --profile iam-profile  
-# else
-#     echo "S3 bucket ${DATA_BUCKET} already exists."
-# fi
-
-aws s3api head-bucket --bucket "${LAMBDA_BUCKET}" 2>/dev/null
+aws s3api --profile iam-profile head-bucket --bucket "${LAMBDA_BUCKET}" 2>/dev/null
 if [ $? -ne 0 ]; then
     echo "Creating S3 bucket ${LAMBDA_BUCKET}..."
     aws s3 mb "s3://${LAMBDA_BUCKET}" --region us-west-1 --profile iam-profile  

@@ -1,0 +1,29 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "Production-ready S3 bucket with encryption and public access blocks"
+
+Parameters:
+  BucketNameParam:
+    Type: String    
+    Description: "Enter a globally unique name for your S3 bucket"
+    Default: "my-custom-unique-bucket-name-2026"
+
+Resources:
+  EncryptedS3Bucket:
+    Type: "AWS::S3::Bucket"
+    DeletionPolicy: Delete
+    Properties:
+      BucketName: !Ref BucketNameParam
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+Outputs:
+  BucketARN:
+    Description: "The ARN of the newly created S3 bucket"
+    Value: !GetAtt EncryptedS3Bucket.Arn

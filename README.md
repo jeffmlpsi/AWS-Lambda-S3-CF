@@ -25,7 +25,7 @@ Run:
         if you do not see any errors, check your stack in the AWS Management Console
         Cloud Formation page to confirm you stack deployed without errors
 
-        Confirm tow S3 Bucket exist, the lambda bucket, and the data bucket - in the S3 pages in the AWS Management Console
+        Confirm two S3 Buckets exist: the lambda bucket, and the data bucket - in the S3 pages in the AWS Management Console
 
         Confirm your lamabda exists in the Lambda, Function, section of the AWS Management Console
 
